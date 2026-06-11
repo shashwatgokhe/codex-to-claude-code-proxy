@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+.codex-proxy.env
+.pytest_cache/
+.coverage

@@ -1,0 +1,11 @@
+{
+  "model": "gpt-5.6",
+  "max_tokens": 256,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Explain what this proxy does in one sentence."
+    }
+  ],
+  "stream": false
+}

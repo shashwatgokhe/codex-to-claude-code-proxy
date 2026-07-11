@@ -1,0 +1,61 @@
+name: Bug report
+description: Report a reproducible defect in supported behavior.
+title: "bug: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: Never include API keys, access tokens, auth files, account identifiers, or unredacted traffic captures.
+  - type: input
+    id: version
+    attributes:
+      label: Proxy version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: auth_mode
+    attributes:
+      label: Upstream mode
+      options:
+        - OpenAI API key
+        - Experimental Codex login
+        - Custom Responses-compatible endpoint
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, Python version, Codex CLI version, and Claude Code version.
+      placeholder: macOS 15, Python 3.12, Codex CLI 0.x, Claude Code 2.x
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the observed behavior and the behavior you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Provide safe commands and synthetic inputs that reproduce the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: sanitized_output
+    attributes:
+      label: Sanitized output
+      description: Include only output that has been checked for credentials and private data.
+      render: text
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety check
+      options:
+        - label: I verified that this report contains no secrets, auth files, account identifiers, or private request content.
+          required: true

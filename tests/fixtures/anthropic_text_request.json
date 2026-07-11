@@ -1,0 +1,48 @@
+{
+  "model": "gpt-5.6",
+  "max_tokens": 1024,
+  "system": [
+    {
+      "type": "text",
+      "text": "Be precise.",
+      "cache_control": {
+        "type": "ephemeral"
+      }
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Return a greeting."
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "run_shell",
+      "description": "Run a shell command",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "cmd": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "cmd"
+        ]
+      }
+    }
+  ],
+  "tool_choice": {
+    "type": "auto"
+  },
+  "stream": true,
+  "metadata": {
+    "user_id": "redacted-user"
+  }
+}

@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codex-to-claude-code-proxy"
+version = "0.1.0"
+description = "A local Anthropic-compatible gateway from Claude Code to OpenAI Responses models"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+  { name = "Shashwat Gokhe" }
+]
+keywords = [
+  "anthropic",
+  "claude-code",
+  "codex",
+  "gateway",
+  "openai",
+  "proxy",
+  "responses-api"
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: MacOS",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Internet :: Proxy Servers",
+  "Topic :: Software Development :: Libraries :: Python Modules"
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "build>=1.2.2,<2",
+  "coverage[toml]>=7.6,<8",
+  "ruff>=0.9,<1",
+  "twine>=6,<7"
+]
+
+[project.scripts]
+codex-to-claude-code-proxy = "codex_to_claude_code_proxy.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/shashwatgokhe/codex-to-claude-code-proxy"
+Repository = "https://github.com/shashwatgokhe/codex-to-claude-code-proxy"
+Issues = "https://github.com/shashwatgokhe/codex-to-claude-code-proxy/issues"
+Changelog = "https://github.com/shashwatgokhe/codex-to-claude-code-proxy/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+codex_to_claude_code_proxy = ["py.typed"]
+
+[tool.coverage.run]
+branch = true
+source = ["codex_to_claude_code_proxy"]
+omit = ["*/__main__.py"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+skip_covered = true
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "RUF", "SIM", "UP"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"

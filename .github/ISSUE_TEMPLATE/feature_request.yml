@@ -1,0 +1,50 @@
+name: Feature request
+description: Propose a focused protocol or developer-experience improvement.
+title: "feat: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What limitation or workflow problem should be solved?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed outcome
+      description: Describe the smallest useful behavior and its user-facing interface.
+    validations:
+      required: true
+  - type: dropdown
+    id: boundary
+    attributes:
+      label: Compatibility boundary
+      options:
+        - Supported OpenAI API path
+        - Experimental Codex login path
+        - Anthropic Messages translation
+        - Tooling, packaging, or documentation
+    validations:
+      required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: Primary documentation
+      description: Link the official protocol or product documentation that supports the proposal.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Explain simpler workarounds or approaches you considered.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This proposal keeps personal login state local-only.
+          required: true
+        - label: This proposal does not require sharing credentials or unredacted traffic.
+          required: true

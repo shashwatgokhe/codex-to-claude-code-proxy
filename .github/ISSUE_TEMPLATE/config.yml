@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security report
+    url: https://github.com/shashwatgokhe/codex-to-claude-code-proxy/security/advisories/new
+    about: Report credential exposure, authentication bypass, or other vulnerabilities privately.
+  - name: Usage questions
+    url: https://github.com/shashwatgokhe/codex-to-claude-code-proxy/discussions
+    about: Ask setup and usage questions in GitHub Discussions.

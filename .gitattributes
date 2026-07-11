@@ -1,2 +1,11 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.gif binary
+*.ico binary
+*.jpeg binary
+*.jpg binary
+*.pdf binary
+*.png binary
+*.sse text whitespace=-blank-at-eof
+*.webp binary
